@@ -1,0 +1,16 @@
+{
+  "name": "Kur'an-ı Kerim — Meal ve Tilavet",
+  "short_name": "Kur'an",
+  "description": "Arapça metin, okunuş, Türkçe meal, tilavet ve Türkçe seslendirme",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f3d33",
+  "theme_color": "#0f3d33",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
