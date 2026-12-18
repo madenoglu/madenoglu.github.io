@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kur'an-ı Kerim — Meal ve Tilavet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#0c1714);--card:light-dark(#ffffff,#13221e);--ink:light-dark(#1d2421,#ece6d6);--mute:light-dark(#5d675f,#a7ad9f);--green:#0f3d33;--gold:#c9a54a;--line:light-dark(#e7dfcc,#24352f);--hl:light-dark(#f4ead0,#2a2a18);--ar:28px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header{background:var(--green);color:#f6efdc;display:flex;align-items:center;gap:12px;padding:12px 16px;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--gold)}
+header h1{margin:0;font:700 22px/1.1 "Amiri",serif;flex:1}
+header h1 small{display:block;font:400 13px "Source Sans 3",sans-serif;opacity:.8}
+.hbtn{background:transparent;color:#f6efdc;border:1px solid #f6efdc66;border-radius:8px;min-height:44px;padding:0 14px}
+.hbtn:hover{background:#ffffff1a}
+#menuBtn{display:none}
+
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:1240px;margin:0 auto}
+aside{border-right:1px solid var(--line);height:calc(100vh - 71px);position:sticky;top:71px;display:flex;flex-direction:column;background:var(--bg)}
+aside input{margin:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+#list{overflow-y:auto;flex:1;padding:0 8px 100px}
+.s{display:flex;gap:10px;align-items:center;width:100%;text-align:start;background:none;border:0;border-radius:8px;padding:8px 10px;color:var(--ink);min-height:44px}
+.s:hover{background:var(--hl)}
+.s.on{background:var(--green);color:#f6efdc}
+.s b{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1.5px solid var(--gold);border-radius:50%;font-size:13px}
+.s span{flex:1}
+.s small{display:block;opacity:.7;font-size:13px}
+.s i{font:normal 20px "Amiri",serif;direction:rtl}
+
+main{padding:0 20px 140px}
+.hero{text-align:center;padding:36px 12px 24px;border-bottom:1px solid var(--line)}
+.hero .arn{font:700 44px/1.3 "Amiri",serif;color:var(--green)}
+:root[data-theme=dark] .hero .arn{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero .arn{color:var(--gold)}}
+.hero h2{margin:6px 0 2px;font-size:32px;line-height:1.1}
+.hero p{margin:0;color:var(--mute)}
+.bism{font:36px/2 "Amiri Quran","Amiri",serif;text-align:center;margin:18px 0 0;direction:rtl}
+
+.ayah{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:16px 18px;transition:background .3s;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 28px;align-items:start}
+.ayah.on{background:var(--hl);border-color:var(--gold)}
+.ayah .r{border-left:1px solid var(--line);padding-left:24px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 28px;padding:16px 19px 0;font-size:13px;font-weight:700;color:var(--mute)}
+.cols span:last-child{text-align:right}
+.tl{margin:0;font-style:italic;color:var(--mute);text-align:right;font-size:16px}
+.acts{grid-column:1/-1}
+body.no-tl .tl{display:none}
+body.no-tr .ayah .l,body.no-tr .cols span:first-child{display:none}
+body.no-tr .ayah,body.no-tr .cols{grid-template-columns:minmax(0,1fr)}
+body.no-tr .ayah .r{border:0;padding:0}
+body.read .player,body.read .acts{display:none}
+body.read main{padding-bottom:40px}
+#readBtn[aria-pressed=true]{background:var(--gold);color:var(--green);border-color:var(--gold)}
+@media (max-width:700px){
+ .ayah,.cols{grid-template-columns:minmax(0,1fr)}
+ .cols{display:none}
+ .ayah .r{order:-1;border:0;padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+ body.no-tr .ayah .r{border:0;margin:0}
+}
+.ar{font:var(--ar)/2.1 "Amiri Quran","Amiri",serif;direction:rtl;text-align:right;margin:0 0 10px}
+.ar em{font-style:normal;color:var(--gold);font-family:"Amiri",serif;white-space:nowrap}
+.tr{margin:0;font-size:17px;max-width:75ch}
+.tr b{color:var(--gold)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:0 14px;min-height:38px;font-size:14px}
+.acts button:hover{border-color:var(--gold)}
+.msg{padding:40px 10px;text-align:center;color:var(--mute)}
+
+.player{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--green);color:#f6efdc;border-top:3px solid var(--gold);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.player .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pb{width:44px;height:44px;border-radius:50%;border:1px solid #f6efdc66;background:transparent;color:#f6efdc;display:grid;place-items:center}
+#play{width:54px;height:54px;background:var(--gold);color:var(--green);border:0}
+.pb svg{width:22px;height:22px;fill:currentColor}
+#now{flex:1;min-width:140px;font-weight:600}
+#now small{display:block;font-weight:400;opacity:.8}
+.player select{background:#0a2c25;color:#f6efdc;border:1px solid #f6efdc55;border-radius:8px;min-height:44px;padding:0 10px}
+
+#panel{position:fixed;inset:0;z-index:40;background:#0008;display:none;align-items:flex-end;justify-content:center}
+#panel.open{display:flex}
+#panel .box{background:var(--card);color:var(--ink);width:min(560px,100%);border-radius:16px 16px 0 0;padding:20px;max-height:90vh;overflow:auto}
+#panel h3{margin:0 0 12px;font-size:20px}
+#panel label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+#panel select,#panel input[type=range]{width:100%}
+#panel select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px}
+#panel .row{display:flex;align-items:center;gap:10px;margin-top:14px}
+#panel .row input{width:22px;height:22px}
+#panel .close{margin-top:18px;width:100%;min-height:48px;border:0;border-radius:10px;background:var(--green);color:#f6efdc;font-weight:700}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+
+footer{font-size:13px;color:var(--mute);text-align:center;padding:24px 10px}
+
+@media (max-width:860px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ #menuBtn{display:block}
+ aside{position:fixed;top:71px;left:0;bottom:0;width:min(320px,88vw);height:auto;z-index:25;transform:translateX(-105%);transition:transform .25s;box-shadow:4px 0 20px #0004}
+ aside.open{transform:none}
+ main{padding:0 12px 170px}
+ .hero .arn{font-size:36px}
+ .hero h2{font-size:26px}
+ header h1{font-size:18px}header h1 small{display:none}.hbtn{padding:0 10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <button class="hbtn" id="menuBtn" aria-label="Sure listesini aç">Sureler</button>
+ <h1>Kur'an-ı Kerim<small>Arapça metin · Türkçe meal · Tilavet ve Türkçe seslendirme</small></h1>
+ <button class="hbtn" id="readBtn" aria-pressed="false" title="Sesli okumayı gizler, yalnızca metni gösterir">Sadece oku</button>
+ <button class="hbtn" id="setBtn">Ayarlar</button>
+</header>
+
+<div class="wrap">
+ <aside id="side">
+  <input id="q" type="search" placeholder="Sure ara (ör. Yasin, 36)" aria-label="Sure ara">
+  <div id="list"></div>
+ </aside>
+ <main>
+  <div id="content"><div class="msg">Yükleniyor…</div></div>
+  <footer>
+   Arapça metin ve mealler: Tanzil / alquran.cloud. Tilavet sesleri: Islamic Network.
+   Türkçe seslendirme cihazınızın Türkçe sesiyle okunur.<br>
+   Mealler Kur'an'ın anlamını aktarma çabasıdır, aslının yerini tutmaz.
+  </footer>
+ </main>
+</div>
+
+<div class="player">
+ <div class="in">
+  <button class="pb" id="prev" aria-label="Önceki ayet"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+  <button class="pb" id="play" aria-label="Oynat"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 4v16l13-8z"/></svg></button>
+  <button class="pb" id="next" aria-label="Sonraki ayet"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+  <div id="now">Hazır<small>Bir ayet seçin ya da oynat'a basın</small></div>
+  <select id="mode" aria-label="Okuma şekli">
+   <option value="both">Arapça + Türkçe</option>
+   <option value="ar">Sadece Arapça</option>
+   <option value="tr">Sadece Türkçe</option>
+  </select>
+ </div>
+</div>
+
+<div id="panel" role="dialog" aria-modal="true" aria-labelledby="pt">
+ <div class="box">
+  <h3 id="pt">Ayarlar</h3>
+  <label for="meal">Türkçe meal</label>
+  <select id="meal"></select>
+  <label for="reciter">Kâri (Arapça tilavet)</label>
+  <select id="reciter"></select>
+  <label for="voice">Türkçe seslendirme sesi</label>
+  <select id="voice"></select>
+  <div class="note" id="voiceNote"></div>
+  <label for="rate">Türkçe okuma hızı: <span id="rateV">1.0</span>x</label>
+  <input id="rate" type="range" min="0.6" max="1.6" step="0.1" value="1">
+  <label for="size">Arapça yazı boyutu: <span id="sizeV">28</span>px</label>
+  <input id="size" type="range" min="20" max="48" step="2" value="28">
+  <div class="row"><input id="showTl" type="checkbox" checked><label for="showTl" style="margin:0">Okunuşu (Latin harfleriyle) göster</label></div>
+  <div class="row"><input id="showTr" type="checkbox" checked><label for="showTr" style="margin:0">Türkçe anlamı göster</label></div>
+  <div class="row"><input id="auto" type="checkbox" checked><label for="auto" style="margin:0">Sure bitince bir sonrakine geç</label></div>
+  <button class="close" id="closeSet">Tamam</button>
+ </div>
+</div>
+
+<audio id="audio" preload="auto"></audio>
+
+<script>
+{
+const API='https://api.alquran.cloud/v1';
+const TRN=["Fâtiha","Bakara","Âl-i İmrân","Nisâ","Mâide","En'âm","A'râf","Enfâl","Tevbe","Yûnus","Hûd","Yûsuf","Ra'd","İbrâhîm","Hicr","Nahl","İsrâ","Kehf","Meryem","Tâhâ","Enbiyâ","Hac","Mü'minûn","Nûr","Furkân","Şuarâ","Neml","Kasas","Ankebût","Rûm","Lokmân","Secde","Ahzâb","Sebe'","Fâtır","Yâsîn","Sâffât","Sâd","Zümer","Mü'min","Fussilet","Şûrâ","Zuhruf","Duhân","Câsiye","Ahkâf","Muhammed","Fetih","Hucurât","Kâf","Zâriyât","Tûr","Necm","Kamer","Rahmân","Vâkıa","Hadîd","Mücâdele","Haşr","Mümtehine","Saf","Cuma","Münâfikûn","Teğâbün","Talâk","Tahrîm","Mülk","Kalem","Hâkka","Meâric","Nûh","Cin","Müzzemmil","Müddessir","Kıyâme","İnsân","Mürselât","Nebe'","Nâziât","Abese","Tekvîr","İnfitâr","Mutaffifîn","İnşikâk","Bürûc","Târık","A'lâ","Gâşiye","Fecr","Beled","Şems","Leyl","Duhâ","İnşirâh","Tîn","Alak","Kadir","Beyyine","Zilzâl","Âdiyât","Kâria","Tekâsür","Asr","Hümeze","Fîl","Kureyş","Mâûn","Kevser","Kâfirûn","Nasr","Tebbet","İhlâs","Felak","Nâs"];
+const MEALS=[["tr.diyanet","Diyanet İşleri"],["tr.yazir","Elmalılı Hamdi Yazır"],["tr.golpinarli","Abdülbâki Gölpınarlı"],["tr.ates","Süleyman Ateş"],["tr.ozturk","Yaşar Nuri Öztürk"],["tr.bulac","Ali Bulaç"],["tr.vakfi","Diyanet Vakfı"],["tr.yildirim","Suat Yıldırım"],["tr.yuksel","Edip Yüksel"]];
+const RECITERS=[["ar.alafasy","Mişârî Râşid el-Afâsî"],["ar.abdulbasitmurattal","Abdülbâsıt Abdüssamed (mürettel)"],["ar.husary","Mahmûd Halîl el-Husarî"],["ar.minshawi","Muhammed Sıddîk el-Minşâvî"],["ar.abdurrahmaansudais","Abdurrahman es-Sudeys"]];
+const AR_DIGITS='٠١٢٣٤٥٦٧٨٩';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arNum=n=>String(n).replace(/\d/g,d=>AR_DIGITS[d]);
+const norm=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').replace(/ı/g,'i');
+
+const load=(k,d)=>{try{const v=localStorage.getItem('kuran.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('kuran.'+k,JSON.stringify(v))}catch(e){}};
+
+const st={meal:load('meal','tr.diyanet'),reciter:load('reciter','ar.alafasy'),mode:load('mode','both'),rate:load('rate',1),size:load('size',28),auto:load('auto',true),voice:load('voice',''),surah:load('surah',1),idx:load('idx',0),playing:false};
+let meta=TRN.map((n,i)=>({number:i+1,tr:n,name:'',count:null,type:''}));
+let cur=null;const cache={};
+const audio=$('audio');
+
+/* ---------- Sure listesi ---------- */
+function renderList(){
+ const q=norm($('q').value.trim());
+ $('list').innerHTML=meta.filter(s=>!q||norm(s.tr).includes(q)||String(s.number)===q).map(s=>
+  `<button class="s${cur&&cur.n===s.number?' on':''}" data-n="${s.number}"><b>${s.number}</b><span>${esc(s.tr)}<small>${s.count?s.count+' ayet':''}${s.type?' · '+(s.type==='Meccan'?'Mekkî':'Medenî'):''}</small></span><i>${esc(s.name.replace(/^سُورَةُ\s*/,''))}</i></button>`).join('');
+}
+async function loadMeta(){
+ try{const r=await fetch(API+'/surah');const j=await r.json();
+  j.data.forEach((s,i)=>{meta[i].name=s.name;meta[i].count=s.numberOfAyahs;meta[i].type=s.revelationType});}catch(e){}
+ renderList();
+}
+
+/* ---------- Sure yükleme ---------- */
+async function getSurah(n){
+ const key=[n,st.meal,st.reciter].join('|');
+ if(cache[key])return cache[key];
+ const get=async tl=>{
+  const r=await fetch(`${API}/surah/${n}/editions/quran-uthmani,${st.meal},${st.reciter},${tl}`);
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();if(!j.data||j.data.length<4)throw new Error('eksik veri');return j.data;
+ };
+ let d;try{d=await get('tr.transliteration')}catch(e){d=await get('en.transliteration')}
+ const [ar,tr,au,tl]=d;
+ const data={n,name:ar.name,type:ar.revelationType,ayahs:ar.ayahs.map((a,i)=>({no:a.numberInSurah,ar:a.text,tr:tr.ayahs[i].text,tl:String(tl.ayahs[i].text||'').replace(/<[^>]*>/g,''),audio:au.ayahs[i].audio,alt:(au.ayahs[i].audioSecondary||[])[0]}))};
+ cache[key]=data;return data;
+}
+async function openSurah(n,idx=0,scroll=true){
+ stop();
+ $('content').innerHTML='<div class="msg">Sure yükleniyor…</div>';
+ try{cur=await getSurah(n)}catch(e){
+  $('content').innerHTML='<div class="msg">Sure yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.<br><br><button class="hbtn" style="color:inherit;border-color:currentColor" id="retry">Tekrar dene</button></div>';
+  $('retry').onclick=()=>openSurah(n,idx);return;}
+ st.surah=n;st.idx=Math.min(idx,cur.ayahs.length-1);save('surah',n);save('idx',st.idx);
+ const m=meta[n-1];
+ const bism=(n!==1&&n!==9)?'<p class="bism">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>':'';
+ $('content').innerHTML=`<div class="hero"><div class="arn">${esc(cur.name)}</div><h2>${n}. ${esc(m.tr)} Suresi</h2><p>${cur.type==='Meccan'?'Mekkî':'Medenî'} · ${cur.ayahs.length} ayet · Meal: ${esc(MEALS.find(x=>x[0]===st.meal)?.[1]||'')}</p>${bism}</div><div class="cols"><span>Türkçe anlamı</span><span>Arapça ve okunuşu</span></div>`+
+  cur.ayahs.map((a,i)=>`<article class="ayah" id="a${i}" data-i="${i}"><div class="l"><p class="tr"><b>${a.no}.</b> ${esc(a.tr)}</p></div><div class="r"><p class="ar" lang="ar">${esc(a.ar)} <em>﴿${arNum(a.no)}﴾</em></p><p class="tl">${a.no}. ${esc(a.tl)}</p></div><div class="acts"><button data-act="from">Buradan oku</button><button data-act="ar">Arapça dinle</button><button data-act="tr">Türkçe dinle</button></div></article>`).join('');
+ renderList();
+ const on=document.querySelector('.s.on');on&&on.scrollIntoView({block:'nearest'});
+ updateNow();
+ if(scroll&&st.idx>0)mark(st.idx);else window.scrollTo(0,0);
+}
+
+/* ---------- Oynatıcı ---------- */
+let tok=0;const keep=[];
+function setPlaying(p){st.playing=p;$('playIcon').innerHTML=p?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4v16l13-8z"/>';$('play').setAttribute('aria-label',p?'Duraklat':'Oynat');}
+function stop(){tok++;audio.pause();audio.onended=audio.onerror=null;try{speechSynthesis.cancel()}catch(e){}setPlaying(false);}
+function mark(i){
+ document.querySelectorAll('.ayah.on').forEach(e=>e.classList.remove('on'));
+ const el=$('a'+i);if(el){el.classList.add('on');el.scrollIntoView({block:'center',behavior:'smooth'});}
+ st.idx=i;save('idx',i);updateNow();
+}
+function updateNow(){
+ if(!cur)return;const a=cur.ayahs[st.idx];
+ $('now').innerHTML=`${esc(meta[cur.n-1].tr)} ${cur.n}:${a?a.no:1}<small>${st.playing?'Okunuyor':'Durduruldu'} · ${esc($('mode').selectedOptions[0].text)}</small>`;
+}
+function playAr(a,t){
+ return new Promise(res=>{
+  let tried=false;
+  audio.onended=()=>res();
+  audio.onerror=()=>{if(!tried&&a.alt){tried=true;audio.src=a.alt;audio.play().catch(()=>res())}else res()};
+  audio.src=a.audio;
+  audio.play().catch(()=>res());
+ });
+}
+function pickVoice(){const v=speechSynthesis.getVoices();return v.find(x=>x.voiceURI===st.voice)||v.find(x=>/^tr/i.test(x.lang))||null}
+function parts(text){
+ const s=text.match(/[^.!?;:]+[.!?;:]*\s*/g)||[text];const out=[];let b='';
+ for(const p of s){if((b+p).length>220&&b){out.push(b);b=p}else b+=p}
+ if(b.trim())out.push(b);return out;
+}
+async function speak(text,t){
+ if(!('speechSynthesis' in window))return;
+ const clean=text.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();
+ for(const p of parts(clean)){
+  if(t!==tok)return;
+  await new Promise(res=>{
+   const u=new SpeechSynthesisUtterance(p);u.lang='tr-TR';const v=pickVoice();if(v)u.voice=v;u.rate=st.rate;
+   keep.push(u);if(keep.length>20)keep.shift();
+   let done=false;const fin=()=>{if(!done){done=true;res()}};
+   u.onend=fin;u.onerror=fin;
+   setTimeout(fin,Math.max(8000,p.length*180/st.rate));
+   speechSynthesis.speak(u);
+  });
+ }
+}
+async function step(t,i,only){
+ if(t!==tok||!cur)return;
+ const a=cur.ayahs[i];
+ if(!a){
+  stop();
+  if(st.auto&&cur.n<114){await openSurah(cur.n+1,0,false);run(0)}
+  return;
+ }
+ mark(i);
+ const mode=only||st.mode;
+ if(mode!=='tr')await playAr(a,t);
+ if(t!==tok)return;
+ if(mode!=='ar')await speak(a.tr,t);
+ if(t!==tok)return;
+ if(only){stop();updateNow();return}
+ step(t,i+1);
+}
+function run(i,only){
+ if(!cur)return;
+ stop();
+ const t=tok;setPlaying(true);
+ step(t,Math.max(0,Math.min(i,cur.ayahs.length-1)),only);
+}
+
+/* ---------- Ayarlar ---------- */
+function fillSelect(id,arr,val){$(id).innerHTML=arr.map(([k,v])=>`<option value="${esc(k)}"${k===val?' selected':''}>${esc(v)}</option>`).join('')}
+function fillVoices(){
+ if(!('speechSynthesis' in window)){$('voiceNote').textContent='Bu tarayıcı Türkçe seslendirmeyi desteklemiyor. Chrome, Edge veya Safari kullanın.';return}
+ const tr=speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang));
+ fillSelect('voice',tr.length?tr.map(v=>[v.voiceURI,v.name]):[['','Varsayılan ses']],st.voice||(tr[0]&&tr[0].voiceURI));
+ $('voiceNote').textContent=tr.length?'':'Cihazınızda Türkçe ses bulunamadı; tarayıcı varsayılan sesle okumayı deneyecek. Windows: Ayarlar › Zaman ve dil › Konuşma bölümünden Türkçe ses ekleyebilirsiniz.';
+}
+function applySize(){document.documentElement.style.setProperty('--ar',st.size+'px');$('sizeV').textContent=st.size}
+
+fillSelect('meal',MEALS,st.meal);
+fillSelect('reciter',RECITERS,st.reciter);
+$('mode').value=st.mode;$('rate').value=st.rate;$('rateV').textContent=(+st.rate).toFixed(1);$('size').value=st.size;$('auto').checked=st.auto;applySize();
+fillVoices();
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=fillVoices;
+
+/* ---------- Olaylar ---------- */
+$('list').addEventListener('click',e=>{const b=e.target.closest('.s');if(!b)return;openSurah(+b.dataset.n);$('side').classList.remove('open')});
+$('q').addEventListener('input',renderList);
+$('menuBtn').onclick=()=>$('side').classList.toggle('open');
+$('content').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]');if(!b)return;
+ const i=+b.closest('.ayah').dataset.i;const act=b.dataset.act;
+ run(i,act==='from'?undefined:act);
+});
+$('play').onclick=()=>{if(st.playing){stop();updateNow()}else run(st.idx)};
+$('prev').onclick=()=>{if(cur)run(Math.max(0,st.idx-1))};
+$('next').onclick=()=>{if(cur)run(Math.min(cur.ayahs.length-1,st.idx+1))};
+$('mode').onchange=e=>{st.mode=e.target.value;save('mode',st.mode);updateNow()};
+$('setBtn').onclick=()=>$('panel').classList.add('open');
+$('closeSet').onclick=()=>$('panel').classList.remove('open');
+$('panel').addEventListener('click',e=>{if(e.target.id==='panel')$('panel').classList.remove('open')});
+$('meal').onchange=e=>{st.meal=e.target.value;save('meal',st.meal);openSurah(st.surah,st.idx)};
+$('reciter').onchange=e=>{st.reciter=e.target.value;save('reciter',st.reciter);openSurah(st.surah,st.idx)};
+$('voice').onchange=e=>{st.voice=e.target.value;save('voice',st.voice)};
+$('rate').oninput=e=>{st.rate=+e.target.value;$('rateV').textContent=st.rate.toFixed(1);save('rate',st.rate)};
+$('size').oninput=e=>{st.size=+e.target.value;applySize();save('size',st.size)};
+$('auto').onchange=e=>{st.auto=e.target.checked;save('auto',st.auto)};
+const view=()=>{const b=document.body.classList;b.toggle('no-tl',!st.showTl);b.toggle('no-tr',!st.showTr);b.toggle('read',st.read);$('readBtn').setAttribute('aria-pressed',st.read);$('readBtn').textContent=st.read?'Sesli oku':'Sadece oku'};
+st.showTl=load('showTl',true);st.showTr=load('showTr',true);st.read=load('read',false);
+$('showTl').checked=st.showTl;$('showTr').checked=st.showTr;view();
+$('showTl').onchange=e=>{st.showTl=e.target.checked;save('showTl',st.showTl);view()};
+$('showTr').onchange=e=>{st.showTr=e.target.checked;save('showTr',st.showTr);view()};
+$('readBtn').onclick=()=>{st.read=!st.read;save('read',st.read);if(st.read)stop();view();updateNow()};
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,select,textarea'))return;
+ if(e.code==='Space'){e.preventDefault();$('play').click()}
+ if(e.key==='ArrowRight')$('next').click();
+ if(e.key==='ArrowLeft')$('prev').click();
+ if(e.key==='Escape')$('panel').classList.remove('open');
+});
+
+renderList();
+loadMeta();
+openSurah(st.surah,st.idx);
+}
+</script>
+</body>
+</html>
